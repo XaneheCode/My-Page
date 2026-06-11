@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>XANEHE · 上善若水</title>
+<meta name="description" content="一个关于水的个人网站 —— 雾、雨、川、海、冰。" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;600;900&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- 入场：水字注水 -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-glyph">
+      <span class="glyph-base">水</span>
+      <span class="glyph-fill" id="glyphFill">水</span>
+    </div>
+    <p class="loader-hint">water is loading itself</p>
+  </div>
+
+  <!-- 全屏水态画布 -->
+  <canvas id="water" aria-hidden="true"></canvas>
+
+  <!-- 自定义光标（水滴） -->
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+
+  <!-- 右侧水位进度 -->
+  <div class="gauge" aria-hidden="true">
+    <div class="gauge-tube"><div class="gauge-level" id="gaugeLevel"></div></div>
+    <span class="gauge-label" id="gaugeLabel">雾</span>
+  </div>
+
+  <header class="topbar">
+    <a class="logo" href="#top">氵<em>XANEHE</em></a>
+    <nav class="nav">
+      <a href="#about" data-char="雨">雨·关于</a>
+      <a href="#works" data-char="川">川·作品</a>
+      <a href="#skills" data-char="海">海·能力</a>
+      <a href="#contact" data-char="冰">冰·联络</a>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- ████ 雾 · 序 ████ -->
+    <section class="stage stage-mist" data-stage="0" id="hero">
+      <span class="watermark" aria-hidden="true">雾</span>
+      <div class="hero-inner">
+        <p class="hero-eyebrow reveal">vol.0 — MIST / 序</p>
+        <h1 class="hero-title">
+          <span class="line reveal"><i>上</i><i>善</i></span>
+          <span class="line reveal"><i>若</i><i class="accent">水</i></span>
+        </h1>
+        <p class="hero-sub reveal">
+          我是 <strong>XANEHE</strong> —— 写代码的人，造网页的人。<br/>
+          这个站点没有固定形状，<span class="wavy">像水一样</span>，随你滚动而改变形态。
+        </p>
+        <div class="hero-meta reveal">
+          <span>H<sub>2</sub>O</span><span>·</span><span>0°C — 100°C</span><span>·</span><span>无形之形</span>
+        </div>
+      </div>
+      <div class="scroll-hint" aria-hidden="true">
+        <span class="drop"></span>
+        <span>往下沉</span>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>雾 MIST · 雨 RAIN · 川 RIVER · 海 OCEAN · 冰 ICE · </span>
+        <span>雾 MIST · 雨 RAIN · 川 RIVER · 海 OCEAN · 冰 ICE · </span>
+      </div>
+    </div>
+
+    <!-- ████ 雨 · 关于 ████ -->
+    <section class="stage stage-rain" data-stage="1" id="about">
+      <span class="watermark" aria-hidden="true">雨</span>
+      <div class="stage-head">
+        <span class="stage-no reveal">01</span>
+        <h2 class="stage-title reveal">雨<small>RAIN — 关于我</small></h2>
+      </div>
+      <div class="about-grid">
+        <p class="about-lead reveal">
+          雨是水最诚实的形态：<br/>它只做一件事——落下，然后渗进所有缝隙。
+        </p>
+        <div class="about-body">
+          <p class="reveal">我做前端，也写后端；喜欢把界面做得像自然现象一样——有重力、有阻尼、有回弹，而不是机械地位移。</p>
+          <p class="reveal">大部分时间在 GitHub 上以 <a href="https://github.com/XaneheCode" target="_blank" rel="noopener">@XaneheCode</a> 出现。剩下的时间，看云、听雨、等水开。</p>
+          <ul class="about-facts">
+            <li class="reveal"><b>71%</b><span>身体里是水</span></li>
+            <li class="reveal"><b>100%</b><span>对动效偏执</span></li>
+            <li class="reveal"><b>0</b><span>条直线动画曲线</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ████ 川 · 作品 ████ -->
+    <section class="stage stage-river" data-stage="2" id="works">
+      <span class="watermark" aria-hidden="true">川</span>
+      <div class="stage-head">
+        <span class="stage-no reveal">02</span>
+        <h2 class="stage-title reveal">川<small>RIVER — 作品流</small></h2>
+      </div>
+      <p class="stage-note reveal">川流不息。这些是顺流而下的几件东西——</p>
+      <div class="works">
+        <a class="work reveal" href="#" tabindex="0">
+          <span class="work-no">流·壹</span>
+          <h3>涟漪输入法皮肤</h3>
+          <p>每敲一个键，键帽上荡开一圈水纹。Canvas + 弹簧物理。</p>
+          <span class="work-tag">interaction</span>
+        </a>
+        <a class="work reveal" href="#" tabindex="0">
+          <span class="work-no">流·贰</span>
+          <h3>潮汐番茄钟</h3>
+          <p>专注时涨潮，休息时退潮。时间被画成海平面。</p>
+          <span class="work-tag">web app</span>
+        </a>
+        <a class="work reveal" href="#" tabindex="0">
+          <span class="work-no">流·叁</span>
+          <h3>雨声生成器</h3>
+          <p>Web Audio 合成的程序化雨声，从毛毛雨到暴雨十二级可调。</p>
+          <span class="work-tag">audio</span>
+        </a>
+        <a class="work reveal" href="#" tabindex="0">
+          <span class="work-no">流·肆</span>
+          <h3>这个网站本身</h3>
+          <p>你正泡在里面。一块画布，五种水态，零张图片。</p>
+          <span class="work-tag">you are here</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ████ 海 · 能力 ████ -->
+    <section class="stage stage-ocean" data-stage="3" id="skills">
+      <span class="watermark" aria-hidden="true">海</span>
+      <div class="stage-head">
+        <span class="stage-no reveal">03</span>
+        <h2 class="stage-title reveal">海<small>OCEAN — 能力深度</small></h2>
+      </div>
+      <ul class="depths">
+        <li class="depth reveal"><span class="depth-mark">0m — 浪花</span><span class="depth-name">HTML / CSS / 动效设计</span></li>
+        <li class="depth reveal"><span class="depth-mark">-200m — 透光层</span><span class="depth-name">JavaScript / TypeScript</span></li>
+        <li class="depth reveal"><span class="depth-mark">-1000m — 微光层</span><span class="depth-name">Canvas / WebGL / 物理模拟</span></li>
+        <li class="depth reveal"><span class="depth-mark">-4000m — 深海层</span><span class="depth-name">Node.js / 数据库 / 部署</span></li>
+        <li class="depth reveal"><span class="depth-mark">-10911m — 马里亚纳</span><span class="depth-name">对像素的执念</span></li>
+      </ul>
+    </section>
+
+    <!-- ████ 冰 · 联络 ████ -->
+    <section class="stage stage-ice" data-stage="4" id="contact">
+      <span class="watermark" aria-hidden="true">冰</span>
+      <div class="stage-head">
+        <span class="stage-no reveal">04</span>
+        <h2 class="stage-title reveal">冰<small>ICE — 在此凝固</small></h2>
+      </div>
+      <div class="contact">
+        <p class="contact-lead reveal">水到这里结晶了。<br/>但一句话就能让它重新融化：</p>
+        <a class="contact-mail reveal" href="mailto:q2916964864@outlook.com">
+          q2916964864<span>@outlook.com</span>
+        </a>
+        <div class="contact-links reveal">
+          <a href="https://github.com/XaneheCode" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+      <footer class="footer">
+        <p>© 2026 XANEHE · 以 H<sub>2</sub>O 与 JavaScript 制成 · 本页未使用任何真实的水</p>
+      </footer>
+    </section>
+
+  </main>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
